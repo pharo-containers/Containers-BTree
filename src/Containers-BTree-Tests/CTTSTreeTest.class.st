@@ -103,29 +103,22 @@ CTTSTreeTest >> testMatch [
 
 { #category : 'tests' }
 CTTSTreeTest >> testMatchesForPrefix [
-	| matches |
-	matches := tree matchesForPrefix: 'abe'.
-	self assert: (matches asSet includesAll: #('ABEAM' 'ABEAR' 'ABED' 'ABEL' 'ABELIA' 'ABELMOSK' 'ABET')).
-	self assert: matches size = 7.
-	
-	matches := tree matchesForPrefix: 'abr'.
-	self assert: matches asSet = #('ABRACADABRA') asSet.
-	
-	matches := tree matchesForPrefix: 'xyz'.
-	self assert: matches isEmpty.
-	
-	matches := empty matchesForPrefix: 'abe'.
-	self assert: matches isEmpty
+	self assert: (tree matchesForPrefix: 'abet') asSet equals: #(ABET ABETMENT) asSet.
+	self assert: (tree matchesForPrefix: 'abelm') asSet equals: #(ABELMOSCHUS ABELMOSK) asSet.
+	self assert: (tree matchesForPrefix: '') asSet equals: (self words asSet collect: [ :each | each asUppercase ]).
+	self assert: (tree matchesForPrefix: 'xyz') isEmpty.
+	self assert: (empty matchesForPrefix: 'abe') isEmpty
 ]
 
 { #category : 'tests' }
 CTTSTreeTest >> testMatchesForStringWithLimit [
 	| matches |
-	matches := tree matchesForString: 'abea' distance: 1 limitNodes: 3 do: [:ea | ea].
+	matches := OrderedCollection new.
+	tree matchesForString: 'abea' distance: 1 limitNodes: 3 do: [ :each | matches add: each ].
 	self assert: matches size <= 3.
-	self assert: (matches allSatisfy: [:ea | #(ABEAM ABEAR ABED ABEL ABET ABE) includes: ea]).
-	
-	matches := empty matchesForString: 'foo' distance: 1 limitNodes: 5 do: [:ea | ea].
+	self assert: (matches allSatisfy: [ :each | #('ABEAM' 'ABEAR' 'ABED' 'ABEL' 'ABET' 'ABE') includes: each ]).
+	matches := OrderedCollection new.
+	empty matchesForString: 'foo' distance: 1 limitNodes: 5 do: [ :each | matches add: each ].
 	self assert: matches isEmpty
 ]
 
@@ -133,14 +126,12 @@ CTTSTreeTest >> testMatchesForStringWithLimit [
 CTTSTreeTest >> testRemoveAll [
 	| newTree |
 	newTree := CTTSTree new.
-	self words do: [:ea | newTree at: ea put: ea asUppercase].
-	
-	self words do: [:ea | newTree removeKey: ea].
-	self words do: [:ea | self assert: (newTree at: ea ifAbsent: [nil]) isNil].
-	
+	self words do: [ :each | newTree at: each put: each asUppercase ].
+	self words asSet do: [ :each | newTree removeKey: each ].
+	self words do: [ :each | self assert: (newTree at: each ifAbsent: [ nil ]) isNil ].
 	newTree at: '' put: 'EMPTY'.
 	newTree removeKey: ''.
-	self assert: (newTree at: '' ifAbsent: [nil]) isNil
+	self assert: (newTree at: '' ifAbsent: [ nil ]) isNil
 ]
 
 { #category : 'tests' }
@@ -174,6 +165,45 @@ CTTSTreeTest >> testValues [
 
 { #category : 'accessing' }
 CTTSTreeTest >> words [
-	"Return a sample list of words for testing."
-	^ #('abear' 'abel' 'abeam' 'abelia' 'abelmosk' 'abed' 'abet' 'abracadabra')
+	^ #(
+abe
+abeam
+abear
+abearance
+abecedarian
+abecedarium
+abecedary
+abed
+abeigh
+abel
+abele
+abelia
+abelian
+abelicea
+abelite
+abelite
+abelmoschus
+abelmosk
+abelonian
+abeltree
+abencerrages
+abenteric
+abepithymia
+aberdeen
+aberdevine
+aberdonian
+aberia
+aberrance
+aberrancy
+aberrant
+aberrate
+aberration
+aberrational
+aberrator
+aberrometer
+aberroscope
+aberuncator
+abet
+abetment) 
+
 ]
