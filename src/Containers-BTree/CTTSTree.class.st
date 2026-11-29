@@ -103,6 +103,10 @@ CTTSTree >> removeKey: aString [
 { #category : 'accessing' }
 CTTSTree >> removeKey: aString ifAbsent: errorBlock [
 	| val |
+	aString isEmpty ifTrue: [
+		val := emptyValue ifNil: [ ^ errorBlock value ].
+		emptyValue := nil.
+		^ val ].
 	^ root ifNil: errorBlock
 		ifNotNil:
 			[val := root removeString: aString startingAt: 1.
